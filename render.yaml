@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: retail-bank
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 20
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: DATABASE_URL
+        sync: false   # you paste the Neon connection string in the Render dashboard
