@@ -17,3 +17,5 @@ services:
         value: "true"
       - key: DATABASE_URL
         sync: false   # you paste the Neon connection string in the Render dashboard
+      - key: ANTHROPIC_API_KEY
+        sync: false   # paste your Anthropic API key in the Render dashboard (support agent)

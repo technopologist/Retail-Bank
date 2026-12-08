@@ -26,3 +26,11 @@ tfoot td { font-weight: 700; }
 .login-wrap { min-height: 100vh; display: grid; place-items: center; }
 .login { width: 360px; }
 footer { text-align: center; margin-top: 16px; }
+.chat { height: 340px; overflow-y: auto; border: 1px solid #e3e8ef; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.bubble { max-width: 80%; padding: 9px 12px; border-radius: 12px; white-space: pre-wrap; }
+.bubble.bot { background: #eef2f8; align-self: flex-start; }
+.bubble.me { background: #0b3d91; color: #fff; align-self: flex-end; }
+.bubble.err { background: #fde8e8; color: #9b1c1c; }
+.chat-form { display: flex; gap: 8px; max-width: none; margin: 0; }
+.chat-form input { flex: 1; }
+.chat-form button { padding: 0 20px; }

@@ -6,6 +6,7 @@ import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { query, initDb } from './db.js';
+import { ask } from './supportAgent.js';
 
 for (const k of ['DATABASE_URL', 'JWT_SECRET']) {
   if (!process.env[k]) { console.error(`Missing required env var ${k} (see .env.example)`); process.exit(1); }
@@ -122,6 +123,18 @@ app.post('/api/chequebook-requests', requireAuth, wrap(async (req, res) => {
 app.get('/api/chequebook-requests', requireAuth, wrap(async (req, res) => {
   const { rows } = await query('SELECT * FROM chequebook_requests WHERE user_id = $1 ORDER BY id DESC', [req.user.id]);
   res.json(rows.map(chqOut));
+}));
+
+// ---- customer support chatbot (Claude Agent SDK, answers only from faq/) ----
+const askTimes = new Map();
+app.post('/api/support', requireAuth, wrap(async (req, res) => {
+  const question = str(req.body?.question, 500);
+  if (!question) return res.status(400).json({ error: 'Please type a question (max 500 characters)' });
+  const recent = (askTimes.get(req.user.id) || []).filter((t) => Date.now() - t < 60000);
+  if (recent.length >= 5) return res.status(429).json({ error: 'Please wait a moment before asking again' });
+  askTimes.set(req.user.id, [...recent, Date.now()]);
+  try { res.json({ answer: await ask(question) }); }
+  catch (e) { console.error('support agent error:', e.message); res.status(502).json({ error: 'The support assistant is unavailable right now' }); }
 }));
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));

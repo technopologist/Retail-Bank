@@ -21,3 +21,4 @@ export const listAddressRequests = () => call('GET', '/api/address-requests');
 export const submitChequebookRequest = ({ accountId, leaves }) =>
   call('POST', '/api/chequebook-requests', { accountId, leaves });
 export const listChequebookRequests = () => call('GET', '/api/chequebook-requests');
+export const askSupport = (question) => call('POST', '/api/support', { question });

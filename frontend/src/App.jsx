@@ -4,11 +4,13 @@ import Login from './components/Login.jsx';
 import Balances from './components/Balances.jsx';
 import AddressChange from './components/AddressChange.jsx';
 import Chequebook from './components/Chequebook.jsx';
+import Support from './components/Support.jsx';
 
 const TABS = [
   ['balances', 'Account Balances'],
   ['address', 'Change Address'],
   ['chequebook', 'Order Chequebook'],
+  ['support', 'Support'],
 ];
 
 export default function App() {
@@ -41,6 +43,7 @@ export default function App() {
         {tab === 'balances' && <Balances user={user} />}
         {tab === 'address' && <AddressChange user={user} />}
         {tab === 'chequebook' && <Chequebook user={user} />}
+        {tab === 'support' && <Support />}
       </main>
     </div>
   );
